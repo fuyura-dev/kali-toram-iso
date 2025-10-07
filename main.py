@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
 
-import argparse
-import os
+import argparse, sys, shutil
+
+def check_deps():
+    missing = []
+    for dep in ("7z", "mkisofs"):
+        if shutil.which(dep) is None:
+            missing.append(dep)
+    
+    if missing:
+        print("Error: Missing dependencies:", ", ".join(missing))
+        exit(1)
+    print("[+] All dependencies found")
 
 def main():
     p = argparse.ArgumentParser(description="Add a 'Live (toram)' entry to a Kali ISO")
@@ -13,6 +23,7 @@ def main():
     if args.verbose:
         print("[+] Verbose mode ON")
 
+    check_deps()
     print("[+] testseststetestett")
 
 if __name__ == "__main__":
